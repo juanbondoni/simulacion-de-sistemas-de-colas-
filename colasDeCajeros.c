@@ -35,13 +35,18 @@ int main()
 void simulacion(Cola cajeros[],int cantidadClientes[])
 {
     int tiempo=0,numPersonas,num_cajero,esperar,cantActualPersonas=0,intentos,x;
+    double P=0.2; //probabilidad de que se genere un entrada masiva de clientes
     Persona cliente;
     printf("cuantos minutos quiere simular? (max 60 minutos): ");
     scanf("%d",&x);
 
     while(tiempo<60*x) //simular por 2 minutos
     {
-        numPersonas= rand()%20;//entre 0 y 19 personas llegan en este minuto
+        if((double)(rand()/(double)RAND_MAX)<P) //entrada masiva de clientes
+            numPersonas= rand()%50+20; //entre 20 y 69 personas llegan en este minuto
+        else
+            numPersonas= rand()%20;
+        //entre 0 y 19 personas llegan en este minuto
         cantActualPersonas += numPersonas; 
         for(int i=0;i<numPersonas;i++)
         {
@@ -67,7 +72,6 @@ void simulacion(Cola cajeros[],int cantidadClientes[])
             }
         }
         mostrarCajeros(cantidadClientes);
-        actualizarcantidadDeCajasEnFuncion(cantidadClientes);
         tiempo+=esperar;
     }
 }
